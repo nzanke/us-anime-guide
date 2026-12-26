@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja" data-v="20261226203049">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アメリカのアニメ番組表</title>
+<meta name="description" content="1959年から今までのアメリカのネットワークのテレビアニメを、曜日・時刻・局ごとの番組表で見る。シンジケーション番組と特番の一覧つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&text=%200123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:;%27%22!%3F%26%2F%25%2B-()%23&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261226203049">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><h1>アメリカのアニメ番組表</h1></div>
+    <nav class="controls" aria-label="表の切り替え">
+      <div class="seg" id="kind"></div>
+      <div class="tabs" id="decade"></div>
+    </nav>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="番組名でさがす（英語も可）" autocomplete="off"></label>
+  </div>
+</header>
+
+<main>
+  <div class="bar">
+    <section class="summary" id="summary"></section>
+    <details class="filt" id="filt">
+    <summary>絞り込み</summary>
+    <div class="filt-body">
+    <div class="legend" id="legend" aria-label="局で絞り込む"></div>
+    <button class="rerun" id="rerun" aria-pressed="false" title="再放送（番組名に「（再）」）を表に出すかどうか">再放送 <b>オフ</b></button>
+    <div class="density halfseg" id="half" role="radiogroup" aria-label="前半・後半" hidden></div>
+    <div class="density" id="density" role="radiogroup" aria-label="表示の密度">
+      <button data-d="std" aria-checked="false" role="radio">標準</button>
+      <button data-d="compact" aria-checked="true" role="radio">コンパクト</button>
+      <button data-d="fit" aria-checked="false" role="radio">全体</button>
+    </div>
+    </div>
+    </details>
+  </div>
+  <div class="grid-wrap" id="gridWrap">
+    <div class="grid" id="grid"></div>
+  </div>
+  <details class="outlist" id="outlist">
+    <summary>表に入らなかった番組 <span id="outCount"></span></summary>
+    <p class="hint">曜日と時刻の記録が見つからない番組と、同じ時期・同じ枠により長く放送された番組があったものです。</p>
+    <ul id="outItems"></ul>
+  </details>
+  <section class="about">
+    <h2>この番組表について</h2>
+    <ul>
+      <li>アメリカの新しい編成は9月に始まるので、1つの列を「1966–67」のようにシーズンで区切り、「秋＝9〜12月」と「春夏＝翌1〜8月」に分けています。</li>
+      <li>「土日の朝・昼」は、3大ネットワーク（ABC・CBS・NBC）が土曜と日曜の朝から夕方に放送したアニメです。60分以上の番組は、かかる30分枠すべてに出しています。実写が中心の番組は除きました。平日の朝の枠は入っていません。</li>
+      <li>「ゴールデン」は夜7時以降の枠です。1990年代からは、フォックス・WB・UPNも入れています。1991年以降は各シーズンの編成表をもとにしているので、数週間だけの移動などは入っていません。2026–27年は秋だけです。</li>
+      <li>時刻はアメリカ東部時間です。</li>
+      <li>「（再）」は、夜の番組やシンジケーション番組を朝に回したもの、別の局に移ったもの、新作の放送が終わったあとの枠です。元の本に新作・再放送の区別はないので、放送年から判定しました。表の上の「再放送」ボタンで出せます。</li>
+      <li>番組を押すと、枠の移り変わり、制作会社、元になったもの、IMDbの評価数（人気の目安。上から2桁目を四捨五入した概数）を見られます。</li>
+      <li>＊のついた題は、日本での題が確認できず、こちらで訳したものです。制作会社と「元になったもの」には、まだ資料と照らしていないものがあります。</li>
+    </ul>
+    <p class="credit">出典：Mitchell E. Shapiro『Television Network Weekend Programming, 1959–1990』（1992）、同『Television Network Prime-Time Programming, 1948–1988』（1989）、Hal Erickson『Television Cartoon Shows』（1995）、<a href="https://en.wikipedia.org/wiki/Category:United_States_primetime_network_television_schedules" rel="noopener">ウィキペディア英語版の各シーズンの編成表</a>（CC BY-SA 4.0）、IMDb（2026年12月26日取得）／ データ更新：<span id="gen"></span></p>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <article class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-close" data-close aria-label="閉じる">×</button>
+    <div class="sheet-station" id="sheetStation"></div>
+    <h3 id="sheetTitle"></h3>
+    <dl id="sheetBody"></dl>
+  </article>
+</div>
+
+<div class="results" id="results" hidden></div>
+<script src="fresh.js?v=20261226203049"></script>
+<script src="app.js?v=20261226203049"></script>
+<script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
