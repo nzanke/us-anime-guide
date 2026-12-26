@@ -3,6 +3,9 @@
   const $ = (s, el = document) => el.querySelector(s);
   const ACCENT = {'ABC':'--a-ab','CBS':'--a-cb','NBC':'--a-nb','フォックス':'--a-fx','WB':'--a-wb','UPN':'--a-up'};
   const KIND_NAME = {'土日':'土日の朝・昼', 'ゴールデン':'ゴールデン'};
+  const ABOUT = {
+    'ABC': '3大ネットワークの1つ', 'CBS': '3大ネットワークの1つ', 'NBC': '3大ネットワークの1つ',
+    'フォックス': '1986年開局。日曜夜のアニメ枠で知られる', 'WB': 'ワーナー・ブラザース系。1995〜2006年', 'UPN': 'パラマウント系。1995〜2006年'};
   const LINKS = '<a href="syndication.html">シンジケーション・ケーブル</a><a href="specials.html">特番</a>';
   let D, cur, hidden = new Set();
   let density = 'compact';
@@ -168,6 +171,9 @@
       const p = D.programs[id];
       return `<li><button data-p="${id}"><span class="tag" style="background:var(${ACCENT[p.st]})">${esc(p.st)}</span>${esc(p.t)}${star(p)}</button><br><small>${p.runs.length ? p.runs.map(r => `${r[0]}曜 ${r[1]}（${span(r)}）`).join('、') : `${p.y0}年${p.y1 && p.y1 !== p.y0 ? '〜' + p.y1 + '年' : ''}・曜日と時刻は不明`}</small></li>`;
     }).join('');
+    // 局の色の見本（今の表に出てくる局だけ）
+    const nets = new Set(cur.rows.flatMap(r => r.cells.filter(c => c.p).map(c => D.programs[c.p].st)));
+    $('#nets').innerHTML = D.stations.filter(s => nets.has(s)).map(s => `<div><dt><i style="background:var(${ACCENT[s]})"></i>${esc(s)}</dt><dd>${ABOUT[s]}</dd></div>`).join('');
     applyFilter();
   }
   // スマホの1マスだけの番組名：省略（…）が出なければ8px、出るなら6px、それでも出るなら4px

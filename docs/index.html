@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-v="20261226203049">
+<html lang="ja" data-v="20261226204233">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&text=%200123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:;%27%22!%3F%26%2F%25%2B-()%23&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226203049">
+<link rel="stylesheet" href="style.css?v=20261226204233">
 </head>
 <body>
 <header class="masthead">
@@ -26,12 +26,12 @@
 <main>
   <div class="bar">
     <section class="summary" id="summary"></section>
+    <div class="density halfseg" id="half" role="radiogroup" aria-label="前半・後半" hidden></div>
     <details class="filt" id="filt">
     <summary>絞り込み</summary>
     <div class="filt-body">
     <div class="legend" id="legend" aria-label="局で絞り込む"></div>
     <button class="rerun" id="rerun" aria-pressed="false" title="再放送（番組名に「（再）」）を表に出すかどうか">再放送 <b>オフ</b></button>
-    <div class="density halfseg" id="half" role="radiogroup" aria-label="前半・後半" hidden></div>
     <div class="density" id="density" role="radiogroup" aria-label="表示の密度">
       <button data-d="std" aria-checked="false" role="radio">標準</button>
       <button data-d="compact" aria-checked="true" role="radio">コンパクト</button>
@@ -43,6 +43,7 @@
   <div class="grid-wrap" id="gridWrap">
     <div class="grid" id="grid"></div>
   </div>
+  <dl class="nets" id="nets" aria-label="局の色"></dl>
   <details class="outlist" id="outlist">
     <summary>表に入らなかった番組 <span id="outCount"></span></summary>
     <p class="hint">曜日と時刻の記録が見つからない番組と、同じ時期・同じ枠により長く放送された番組があったものです。</p>
@@ -74,8 +75,8 @@
 </div>
 
 <div class="results" id="results" hidden></div>
-<script src="fresh.js?v=20261226203049"></script>
-<script src="app.js?v=20261226203049"></script>
+<script src="fresh.js?v=20261226204233"></script>
+<script src="app.js?v=20261226204233"></script>
 <script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
