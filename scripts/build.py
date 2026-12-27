@@ -41,6 +41,7 @@ for r in R('weekend.csv'):
 pt = collections.defaultdict(list)
 for r in R('primetime.csv'):
     p = pid(r['title_en'], r['network'], r['rerun']); h = int(r['season']) * 2 + (r['half'] == '春夏')
+    r['time'] = tm(hm(r['time'].zfill(5)) + 720)   # CSVは午後の時刻なので24時間表記に直す
     pt[p, r['day'], r['time']].append(h)
     grid['ゴールデン'][(h, r['day'], r['time'], r['network'])].append((0 if r['note'] == '外' else 9, p))
     if r['note'] not in ('', '外') and r['note'] not in progs[p]['note']: progs[p]['note'] = (progs[p]['note'] + '。' + r['note']).strip('。')
@@ -50,7 +51,7 @@ for (p, d, t), hs in sorted(pt.items(), key=lambda z: (min(z[1]), z[0])):
     while i < len(hs):
         j = i
         while j + 1 < len(hs) and hs[j + 1] == hs[j] + 1: j += 1
-        progs[p]['runs'].append([d, '夜' + t, '', lab(hs[i]), lab(hs[j]), '']); i = j + 1
+        progs[p]['runs'].append([d, t, '', lab(hs[i]), lab(hs[j]), '']); i = j + 1
 tables = []
 def decade(kind, tid, y0, y1, label):
     g = grid[kind]; h0, h1 = y0 * 2, y1 * 2 + 1; rows = {}; placed = set(); seen = set()
