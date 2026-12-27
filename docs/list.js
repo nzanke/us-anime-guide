@@ -2,7 +2,7 @@
   'use strict';
   const $ = i => document.getElementById(i), SPE = document.body.classList.contains('spe');
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const COL = {'ABC':'--a-ab','CBS':'--a-cb','NBC':'--a-nb'}, SHORT = {'シンジケーション':'シンジ','Showtime':'SHO','Disney':'DIS'};
+  const COL = {'ABC':'--a-ab','CBS':'--a-cb','NBC':'--a-nb'}, SHORT = {'シンジケーション':'販売','Showtime':'SHO','Disney':'DIS'};
   const CATS = ['クリスマス', 'ハロウィーン', '感謝祭', 'イースター', 'バレンタイン', 'その他の記念日', '小説・童話・絵本など', 'シリーズもの・キャラクター', 'その他'];
   const NETS = ['ABC', 'CBS', 'NBC', 'シンジケーション', 'PBS', 'HBO', 'Showtime', 'Disney', 'CBC', 'CTV'], SLOTS = ['ゴールデン', '昼・夕方', '朝', '夜', '局ごと', 'ケーブル'];
   const KINDS = ['シンジケーション（アメリカなど）', 'シンジケーション（日本製）', 'ケーブル・公共放送'];
@@ -37,7 +37,7 @@
     const mark = so.k && !SPE && kind(x) !== KINDS[0] ? `<i>${kind(x) === KINDS[1] ? '日本製' : 'ケーブル'}</i>` : '';
     const when = SPE ? `<span class="y">${x.y0}<small>${x.d ? '/' + md(x.d) : ''}</small></span>` : `<span class="y">${yr(x)}</span>`;
     return `<details class="b" data-i="${L.indexOf(x)}"><summary class="r">${when}`
-      + (SPE ? `<span class="net" style="background:var(${COL[x.net] || '--a-ot'})" title="${esc(x.net)}"><span>${esc(x.net)}</span><em>${esc(SHORT[x.net] || x.net)}</em></span><span class="x tm">${esc(x.slot)}</span>` : '')
+      + (SPE ? `<span class="net" style="background:var(${COL[x.net] || '--a-ot'})" title="${esc(x.net)}">${esc(SHORT[x.net] || x.net)}</span><span class="x tm">${esc(x.slot)}</span>` : '')
       + `<span class="t">${esc(x.t)}${x.pv ? '＊' : ''}${mark}</span><span class="x co" title="${esc(x.studio)}">${esc(x.studio)}</span>`
       + (SPE ? '' : `<span class="x og">${esc(x.origin)}</span>`)
       + `<span class="v ${heat(x.sv)}">${vol(x.v)}</span><span class="o" aria-hidden="true"></span></summary><div class="d"></div></details>`;
